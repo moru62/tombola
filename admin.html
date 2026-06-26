@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>Tombola TAC - Administration</title>
+ <link rel="stylesheet" href="style.css">
+ <link rel="manifest" href="manifest.json">
+</head>
+<body data-page="admin">
+ <main class="app">
+  <h1>🔒 Administration Tombola TAC</h1>
+  <p class="intro">Espace réservé à l'organisateur.</p>
+
+  <section id="connexionAdmin" class="card">
+   <h2>Connexion administrateur</h2>
+   <p class="aide">Connectez-vous avec l'adresse e-mail administrateur créée dans Firebase Authentication.</p>
+   <div class="form-row">
+    <input id="emailAdmin" type="email" placeholder="Adresse e-mail admin" autocomplete="email">
+    <input id="motDePasseAdmin" type="password" placeholder="Mot de passe" autocomplete="current-password">
+    <button id="btnConnexion">Se connecter</button>
+   </div>
+   <p id="erreurConnexion" class="erreur"></p>
+  </section>
+
+  <div id="zoneAdmin" class="cache">
+   <section class="card dashboard">
+    <div>
+     <span class="chiffre" id="totalParticipants">0</span>
+     <p>Participant(s)</p>
+    </div>
+    <div>
+     <span class="texte-dashboard" id="dernierInscrit">Aucun</span>
+     <p>Dernier inscrit</p>
+    </div>
+    <div>
+     <span class="texte-dashboard" id="dernierGagnantDashboard">Aucun</span>
+     <p>Dernier gagnant</p>
+    </div>
+   </section>
+
+   <section class="card">
+    <h2>Ajouter un participant</h2>
+    <div class="form-row">
+     <input id="nomParticipant" type="text" placeholder="Nom du participant">
+     <input id="emailParticipantAdmin" type="email" placeholder="E-mail, facultatif">
+     <button id="btnAjouterAdmin">Ajouter</button>
+    </div>
+    <p class="aide">Utile si vous souhaitez ajouter une personne manuellement.</p>
+   </section>
+
+   <section class="card">
+    <h2>Participants</h2>
+    <div class="form-row">
+     <input id="rechercheParticipant" type="search" placeholder="Rechercher par nom, ticket ou e-mail">
+    </div>
+    <div class="actions">
+     <button id="btnExporterPDF">Exporter les résultats en PDF</button>
+     <button id="btnToutEffacer" class="danger">Tout effacer</button>
+     <button id="btnDeconnexion" class="secondaire">Déconnexion</button>
+    </div>
+    <p id="compteurParticipants" class="aide">Chargement...</p>
+    <ul id="listeParticipants"></ul>
+   </section>
+
+   <section class="card center">
+    <h2>Roue de la chance</h2>
+    <canvas id="roue" width="360" height="360"></canvas>
+    <button id="btnLancerRoue" class="big">Lancer la roue</button>
+    <div id="resultat" class="resultat">Aucun gagnant pour le moment</div>
+   </section>
+
+   <section class="card">
+    <h2>Historique des gagnants</h2>
+    <ul id="listeGagnants"></ul>
+   </section>
+
+   <section class="card center">
+    <h2>Partager par QR code</h2>
+    <p>Collez ici l'adresse publique de votre page GitHub Pages.</p>
+    <input id="urlSite" type="url" placeholder="https://votrepseudo.github.io/tombola-web/">
+    <button id="btnQRCode">Créer le QR code</button>
+    <div id="qrcode"></div>
+   </section>
+  </div>
+ </main>
+ <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+ <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+ <script type="module" src="script.js"></script>
+</body>
+</html>

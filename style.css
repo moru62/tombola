@@ -1,0 +1,358 @@
+* { box-sizing: border-box; }
+body {
+ margin: 0;
+ font-family: Arial, sans-serif;
+ background: linear-gradient(135deg, #fff2f2, #eef5ff);
+ color: #222;
+}
+.app {
+ max-width: 900px;
+ margin: auto;
+ padding: 20px;
+}
+h1 { text-align: center; font-size: 42px; }
+.intro { text-align: center; font-size: 18px; }
+.card {
+ background: white;
+ border-radius: 18px;
+ padding: 20px;
+ margin: 18px 0;
+ box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+}
+.form-row, .actions {
+ display: flex;
+ gap: 10px;
+ flex-wrap: wrap;
+ margin-bottom: 10px;
+}
+.dashboard {
+ display: grid;
+ grid-template-columns: repeat(3, 1fr);
+ gap: 12px;
+ text-align: center;
+}
+.dashboard > div {
+ background: #f7f7f7;
+ border-radius: 14px;
+ padding: 14px;
+}
+.chiffre {
+ font-size: 38px;
+ font-weight: bold;
+ color: #2457d6;
+}
+.texte-dashboard {
+ font-size: 18px;
+ font-weight: bold;
+ color: #2457d6;
+ display: block;
+ word-break: break-word;
+}
+input {
+ flex: 1;
+ min-width: 220px;
+ padding: 14px;
+ border: 1px solid #ccc;
+ border-radius: 10px;
+ font-size: 16px;
+}
+button, .bouton-lien {
+ border: 0;
+ border-radius: 10px;
+ padding: 14px 18px;
+ background: #2457d6;
+ color: white;
+ font-weight: bold;
+ cursor: pointer;
+ text-decoration: none;
+ display: inline-block;
+}
+button:hover, .bouton-lien:hover { opacity: 0.9; }
+button.danger { background: #c62828; }
+button.secondaire, .bouton-lien.secondaire { background: #555555; }
+button.big { font-size: 20px; margin-top: 15px; }
+.aide { color: #666; }
+.erreur { color: #c62828; font-weight: bold; }
+.cache { display: none !important; }
+.discret { opacity: 0.85; }
+ul { list-style: none; padding: 0; }
+li {
+ padding: 12px;
+ margin: 8px 0;
+ background: #f7f7f7;
+ border-radius: 10px;
+ display: flex;
+ justify-content: space-between;
+ align-items: center;
+ gap: 10px;
+}
+.center { text-align: center; }
+canvas {
+ max-width: 100%;
+ border-radius: 50%;
+ margin: auto;
+ display: block;
+}
+.resultat {
+ margin-top: 16px;
+ padding: 16px;
+ background: #fff7d6;
+ border-radius: 12px;
+ font-size: 22px;
+ font-weight: bold;
+}
+.resultat.petit { font-size: 18px; }
+.ticket-grand {
+ font-size: 38px;
+ font-weight: bold;
+ letter-spacing: 2px;
+ background: #eef5ff;
+ border: 2px dashed #2457d6;
+ padding: 18px;
+ border-radius: 16px;
+ margin: 15px 0;
+}
+#qrcode, #qrcodeTicket { margin-top: 15px; display: flex; justify-content: center; }
+#lienMailTicket { margin-top: 15px; }
+
+/* PAGE PUBLIQUE : fond corrigé sans double interface */
+body[data-page="public"] {
+ min-height: 100vh;
+ color: #062552;
+ overflow-x: hidden;
+ background:
+  linear-gradient(90deg, rgba(4,36,74,0.22), rgba(255,255,255,0.10) 35%, rgba(255,255,255,0.20) 65%, rgba(79,123,18,0.28)),
+  linear-gradient(180deg, rgba(99,190,255,0.76), rgba(255,255,255,0.58) 42%, rgba(106,149,31,0.54)),
+  url("assets/eglise.png") left bottom / min(48vw, 560px) auto no-repeat,
+  radial-gradient(circle at 84% 76%, rgba(255,255,255,0.40), transparent 28%),
+  linear-gradient(135deg, #7bd0ff, #f7fbff 45%, #c9eb8b);
+ position: relative;
+}
+body[data-page="public"]::before {
+ content: "";
+ position: fixed;
+ inset: 0;
+ z-index: -2;
+ pointer-events: none;
+ background:
+  url("assets/blason.png") calc(100% - 34px) calc(100% - 28px) / 120px auto no-repeat,
+  radial-gradient(circle at 12% 12%, rgba(255,255,255,0.92), transparent 22%),
+  radial-gradient(circle at 84% 14%, rgba(255,214,79,0.38), transparent 18%),
+  linear-gradient(180deg, rgba(255,255,255,0.15), rgba(255,255,255,0.40));
+}
+body[data-page="public"]::after {
+ content: "";
+ position: fixed;
+ inset: 0;
+ z-index: -1;
+ pointer-events: none;
+ background:
+  radial-gradient(circle at 8% 92%, rgba(34,95,13,0.30), transparent 30%),
+  radial-gradient(circle at 92% 88%, rgba(236,77,143,0.22), transparent 24%);
+}
+.logos-public {
+ position: fixed;
+ top: 18px;
+ left: 18px;
+ right: 18px;
+ z-index: 5;
+ display: flex;
+ justify-content: space-between;
+ align-items: flex-start;
+ pointer-events: none;
+}
+.logo-gauche, .logo-droite {
+ object-fit: contain;
+ filter: drop-shadow(0 8px 18px rgba(0,0,0,0.24));
+}
+.logo-gauche {
+ width: clamp(95px, 14vw, 170px);
+ background: rgba(255,255,255,0.72);
+ border-radius: 16px;
+ padding: 8px;
+}
+.logo-droite {
+ width: clamp(150px, 23vw, 280px);
+}
+.app-public {
+ max-width: 760px;
+ padding-top: 118px;
+ padding-bottom: 32px;
+ animation: apparition 0.7s ease-out both;
+}
+@keyframes apparition {
+ from { opacity: 0; transform: translateY(18px); }
+ to { opacity: 1; transform: translateY(0); }
+}
+.hero-public {
+ text-align: center;
+ color: #072a5b;
+ text-shadow: 0 2px 8px rgba(255,255,255,0.9);
+ margin-bottom: 18px;
+}
+.badge-patrimoine {
+ display: inline-flex;
+ justify-content: center;
+ align-items: center;
+ width: min(310px, 80vw);
+ padding: 7px 12px;
+ border-radius: 18px;
+ background: rgba(93,125,47,0.94);
+ box-shadow: 0 10px 24px rgba(0,0,0,0.22);
+}
+.badge-patrimoine img { width: 100%; height: auto; display: block; }
+body[data-page="public"] h1 {
+ margin: 14px 0 8px;
+ font-size: clamp(34px, 6vw, 58px);
+ line-height: 1.05;
+ font-weight: 900;
+ letter-spacing: -1px;
+}
+body[data-page="public"] .intro {
+ max-width: 660px;
+ margin: 0 auto;
+ font-size: clamp(17px, 2.2vw, 22px);
+ line-height: 1.45;
+ font-weight: 700;
+}
+.carte-participation,
+.ticket-public,
+.organisateur-public {
+ background: rgba(255,255,255,0.80);
+ border: 1px solid rgba(255,255,255,0.78);
+ box-shadow: 0 18px 50px rgba(0,0,0,0.24), inset 0 1px 0 rgba(255,255,255,0.9);
+ backdrop-filter: blur(10px);
+ -webkit-backdrop-filter: blur(10px);
+}
+.carte-participation {
+ padding: clamp(20px, 4vw, 34px);
+ border-radius: 28px;
+}
+.carte-participation h2 {
+ display: flex;
+ align-items: center;
+ gap: 12px;
+ margin: 0 0 18px;
+ color: #082b5f;
+ font-size: clamp(24px, 4vw, 34px);
+}
+.icone-rond {
+ width: 46px;
+ height: 46px;
+ display: inline-flex;
+ align-items: center;
+ justify-content: center;
+ border-radius: 50%;
+ background: #092b5d;
+ color: white;
+ font-size: 22px;
+ box-shadow: 0 8px 18px rgba(0,0,0,0.18);
+}
+.form-public { flex-direction: column; }
+body[data-page="public"] input {
+ width: 100%;
+ border: 1px solid rgba(6,37,82,0.16);
+ background: rgba(255,255,255,0.94);
+ box-shadow: inset 0 1px 3px rgba(0,0,0,0.08);
+ font-size: 17px;
+}
+body[data-page="public"] input:focus {
+ outline: 3px solid rgba(255,186,0,0.38);
+ border-color: #668b23;
+}
+.case-reglement {
+ display: flex;
+ gap: 10px;
+ align-items: flex-start;
+ margin: 12px 0 16px;
+ padding: 12px;
+ border-radius: 14px;
+ background: rgba(255,255,255,0.64);
+ color: #172b46;
+ line-height: 1.45;
+}
+.case-reglement input {
+ min-width: 20px !important;
+ width: 20px !important;
+ height: 20px;
+ margin-top: 2px;
+}
+.bouton-principal {
+ width: 100%;
+ font-size: clamp(18px, 3vw, 26px);
+ padding: 18px 22px;
+ border-radius: 18px;
+ background: linear-gradient(180deg, #6c971d, #477400);
+ box-shadow: 0 10px 22px rgba(30,82,0,0.34), inset 0 1px 0 rgba(255,255,255,0.45);
+ border: 2px solid rgba(255,255,255,0.7);
+}
+.secure { text-align: center; font-weight: 700; color: #243b59; }
+body[data-page="public"] .resultat {
+ background: rgba(255,248,214,0.88);
+ color: #062552;
+ border: 1px solid rgba(255,202,40,0.55);
+}
+.ticket-public .ticket-grand {
+ background: linear-gradient(135deg, #ffffff, #eef7ff);
+ border-color: #668b23;
+ color: #082b5f;
+ box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+}
+.infos-public {
+ display: grid;
+ grid-template-columns: repeat(3, 1fr);
+ gap: 12px;
+ margin: 18px auto;
+ padding: 16px;
+ border-radius: 22px;
+ background: rgba(255,255,255,0.84);
+ box-shadow: 0 12px 32px rgba(0,0,0,0.18);
+ backdrop-filter: blur(8px);
+ -webkit-backdrop-filter: blur(8px);
+}
+.infos-public div {
+ display: flex;
+ flex-direction: column;
+ gap: 4px;
+ padding: 10px;
+ text-align: center;
+ border-right: 1px solid rgba(6,37,82,0.12);
+}
+.infos-public div:last-child { border-right: 0; }
+.infos-public strong { color: #567b16; font-size: 16px; }
+.infos-public span { color: #263c59; font-size: 13px; }
+.organisateur-public { opacity: 0.9; }
+
+@media (max-width: 860px) {
+ body[data-page="public"] {
+  background:
+   linear-gradient(180deg, rgba(255,255,255,0.38), rgba(255,255,255,0.66)),
+   url("assets/eglise.png") left bottom / 78vw auto no-repeat,
+   linear-gradient(135deg, #7bd0ff, #f7fbff 48%, #c9eb8b);
+ }
+ .logos-public { position: absolute; top: 12px; left: 12px; right: 12px; }
+ .logo-gauche { width: 100px; }
+ .logo-droite { width: 140px; }
+ .app-public { padding-top: 112px; }
+ .badge-patrimoine { width: min(260px, 82vw); }
+ .infos-public { grid-template-columns: 1fr; }
+ .infos-public div { border-right: 0; border-bottom: 1px solid rgba(6,37,82,0.12); }
+ .infos-public div:last-child { border-bottom: 0; }
+}
+@media (max-width: 600px) {
+ h1 { font-size: 32px; }
+ .form-row, .actions { flex-direction: column; }
+ .dashboard { grid-template-columns: 1fr; }
+ button, input, .bouton-lien { width: 100%; }
+ li { flex-direction: column; align-items: stretch; }
+ .ticket-grand { font-size: 30px; }
+}
+@media (max-width: 520px) {
+ body[data-page="public"]::before { background-size: 82px auto, auto, auto, auto; }
+ .logo-gauche { width: 78px; padding: 5px; border-radius: 10px; }
+ .logo-droite { width: 104px; }
+ .app-public { padding: 88px 12px 24px; }
+ .carte-participation { border-radius: 22px; }
+ .carte-participation h2 { justify-content: center; text-align: center; }
+ .icone-rond { width: 38px; height: 38px; font-size: 18px; }
+}

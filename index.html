@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>La Grande Tombola de l'été - Participation</title>
+ <link rel="stylesheet" href="style.css">
+ <link rel="manifest" href="manifest.json">
+</head>
+<body data-page="public">
+ <header class="logos-public" aria-label="Logos de la tombola">
+  <img class="logo-gauche" src="assets/logo-notre-volonte.png" alt="Notre Volonté Avesnes-le-Comte">
+  <img class="logo-droite" src="assets/logo-tombola-ete.png" alt="La Grande Tombola de l'été d'Avesnes-le-Comte">
+ </header>
+
+ <main class="app app-public">
+  <section class="hero-public">
+   <div class="badge-patrimoine">
+    <img src="assets/village-patrimoine.png" alt="Village Patrimoine">
+   </div>
+   <h1>Participez à la tombola !</h1>
+   <p class="intro">Tentez votre chance et gagnez de magnifiques lots offerts par les commerçants et partenaires locaux.</p>
+  </section>
+
+  <section class="card carte-participation">
+   <h2><span class="icone-rond">👤</span> Inscription à la tombola</h2>
+   <div class="form-row form-public">
+    <input id="nomParticipant" type="text" placeholder="Votre nom et prénom" autocomplete="name">
+    <input id="emailParticipant" type="email" placeholder="Votre e-mail, facultatif" autocomplete="email">
+    <input id="telephoneParticipant" type="tel" placeholder="Votre numéro de téléphone, facultatif" autocomplete="tel">
+   </div>
+   <label class="case-reglement">
+    <input id="accordReglement" type="checkbox">
+    <span>J’accepte le règlement de la tombola et l’utilisation de mes données dans le cadre de ce jeu concours.</span>
+   </label>
+   <button id="btnParticiper" class="bouton-principal">🎟️ Valider ma participation</button>
+   <p class="aide secure">🔒 Vos données sont sécurisées et ne seront jamais partagées.</p>
+   <div id="messageParticipant" class="resultat petit">Aucune participation enregistrée pour le moment.</div>
+  </section>
+
+  <section id="ticketParticipant" class="card center cache ticket-public">
+   <h2>Votre ticket</h2>
+   <div class="ticket-grand" id="numeroTicket">TAC-000000</div>
+   <p id="nomTicket"></p>
+   <p class="aide" id="dateTicket"></p>
+   <div id="qrcodeTicket"></div>
+   <a id="lienMailTicket" class="bouton-lien secondaire cache" href="#">Préparer l'e-mail de confirmation</a>
+  </section>
+
+  <section class="infos-public">
+   <div><strong>🛡️ 100% gratuit</strong><span>Aucune obligation d’achat</span></div>
+   <div><strong>🔐 Données sécurisées</strong><span>Elles ne seront jamais partagées</span></div>
+   <div><strong>🎁 De nombreux lots</strong><span>À gagner tout l’été !</span></div>
+  </section>
+
+  <section class="card center discret organisateur-public">
+   <h2>Organisateur</h2>
+   <p>Accès réservé à l'administration de la tombola.</p>
+   <a class="bouton-lien" href="admin.html">Accès administrateur</a>
+  </section>
+ </main>
+ <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+ <script type="module" src="script.js"></script>
+</body>
+</html>

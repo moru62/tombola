@@ -1,0 +1,9 @@
+{
+ "name": "Tombola TAC",
+ "short_name": "Tombola TAC",
+ "start_url": "index.html",
+ "display": "standalone",
+ "background_color": "#ffffff",
+ "theme_color": "#2457d6",
+ "icons": []
+}
